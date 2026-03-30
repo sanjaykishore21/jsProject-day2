@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Mini App</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #f5f5f5;
+        background-color: aqua;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      h1:hover {
+        color: rgb(165, 24, 165);
+      }
+
+      input {
+        padding: 10px;
+        width: 200px;
+        margin: 10px;
+        border: 1px solid gray;
+        border-radius: 5px;
+      }
+
+      button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        border-radius: 12%;
+      }
+
+      .add-btn {
+        background-color: green;
+        color: white;
+      }
+
+      .change-btn {
+        background-color: blue;
+        color: white;
+      }
+
+      .task {
+        background-color: white;
+        margin: 10px auto;
+        padding: 10px;
+        width: 200px;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 0 5px gray;
+      }
+
+      .task:hover {
+        background-color: #ffe0e0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="title">My App</h1>
+
+    <!-- Input -->
+    <input placeholder="Enter task" id="input" onkeyup="previewText()" />
+    <p id="preview"></p>
+
+    <!-- Add Button -->
+    <button class="add-btn" onclick="addTask()">Add Task</button>
+
+    <!-- Task Container -->
+    <div id="taskList"></div>
+
+    <!-- Change Title -->
+    <h2>Change Title</h2>
+    <button onclick="changeTitle(event)">Sanjay</button>
+    <button onclick="changeTitle(event)">Kishore</button>
+    <button onclick="changeTitle(event)">Vijay</button>
+
+    <!-- Change Color -->
+    <br /><br />
+    <button class="change-btn" id="colorBtn" onclick="changeButtonColor()">
+      Change Button Color
+    </button>
+
+    <script>
+      // 1. Preview input text
+      function previewText() {
+        var input = document.getElementById("input");
+        var preview = document.getElementById("preview");
+        preview.textContent = input.value;
+      }
+
+      // 2. Add task
+      function addTask() {
+        var input = document.getElementById("input");
+        var taskList = document.getElementById("taskList");
+
+        if (input.value === "") return; // avoid empty task
+
+        var div = document.createElement("div");
+        div.textContent = input.value;
+        div.className = "task";
+
+        // click to delete
+        div.onclick = function () {
+          div.remove();
+        };
+
+        taskList.append(div);
+        input.value = "";
+      }
+
+      // 3. Change title using button text
+      function changeTitle(event) {
+        var title = document.getElementById("title");
+        title.textContent = event.target.textContent;
+      }
+
+      // 4. Change button color
+      function changeButtonColor() {
+        var btn = document.getElementById("colorBtn");
+        btn.style.backgroundColor = "red";
+      }
+    </script>
+  </body>
+</html>
